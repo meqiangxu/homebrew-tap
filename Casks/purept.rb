@@ -1,6 +1,6 @@
 cask "purept" do
-  version "1.4.0"
-  sha256 "b58e2b2167cc14a70bf51567b3cb8026526ff33164c8c8545876678f30e1316f"
+  version "2.0.0"
+  sha256 "6be5b7a2facd8897bcb098c42b441e52bd0967db31af29229909cba35789635d"
 
   url "https://github.com/meqiangxu/PurePT/releases/download/v#{version}/PurePT-#{version}.dmg"
   name "PurePT"
