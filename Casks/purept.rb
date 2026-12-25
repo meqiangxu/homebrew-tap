@@ -1,10 +1,10 @@
 cask "purept" do
-  version "2.0.0"
-  sha256 "6be5b7a2facd8897bcb098c42b441e52bd0967db31af29229909cba35789635d"
+  version "2.1.0"
+  sha256 "9a1fd323e03257d4e99b7925267a76a3618afa3af15dc20afad4c42fe06fc31d"
 
   url "https://github.com/meqiangxu/PurePT/releases/download/v#{version}/PurePT-#{version}.dmg"
   name "PurePT"
-  desc "Native macOS Private Tracker client powered by transmission-daemon JSON-RPC"
+  desc "Native macOS Private Tracker client for Transmission and qBittorrent"
   homepage "https://github.com/meqiangxu/PurePT"
 
   livecheck do
@@ -17,18 +17,21 @@ cask "purept" do
   depends_on formula: "transmission-cli"
 
   app "PurePT.app"
+  binary "#{appdir}/PurePT.app/Contents/Helpers/purept"
+  binary "#{appdir}/PurePT.app/Contents/Helpers/purept-mcp"
 
   zap trash: [
     "~/Library/Application Support/PurePT",
     "~/Library/Caches/com.purept.app",
+    "~/Library/Group Containers/*group.com.purept.shared",
     "~/Library/HTTPStorages/com.purept.app",
     "~/Library/Preferences/com.purept.app.plist",
     "~/Library/Saved Application State/com.purept.app.savedState",
   ]
 
   caveats <<~EOS
-    PurePT connects to transmission-daemon over JSON-RPC.
-    To start a local daemon on this Mac, run:
+    PurePT connects to Transmission (JSON-RPC) and qBittorrent (WebUI API v2).
+    To start a local transmission-daemon on this Mac, run:
       brew services start transmission-cli
   EOS
 end
